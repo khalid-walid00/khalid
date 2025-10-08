@@ -1,0 +1,65 @@
+<section id="{{ widget.id }}" class="antialiased text-gray-800">
+    <style>
+        body {
+            font-family: 'Changa', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24;
+        }
+
+        .rating-stars .material-symbols-outlined {
+            color: #FBBF24;
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .color-swatch:focus,
+        .size-button:focus,
+        .thumb-image:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(245, 154, 87, 0.5);
+        }
+
+        .main-brand-color {
+            background-color: #F59A57 !important;
+        }
+
+        .main-brand-color-text {
+            color: #F59A57 !important;
+        }
+
+        .main-brand-color-border {
+            border-color: #F59A57 !important;
+        }
+
+        .size-active {
+            background-color: #F4F4F4 !important;
+        }
+    </style>
+
+    <div class="container py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+
+            <component-product-gallery :images="context.product.images"></component-product-gallery>
+
+            <component-product-details :product="context.product">
+                <template #title>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900">{{ context.product.title }}</h1>
+                  </template>
+                <template #description>
+                    <p class="text-gray-600 leading-relaxed">
+                        {{context.product.description | default('لا يوجد وصف للمنتج') | safe}}
+                    </p>
+                  </template>
+                  <template #loading>
+                          {%ui "loading.njk" %}
+                  </template>
+            </component-product-details>
+        </div>
+    </div>
+
+</section>

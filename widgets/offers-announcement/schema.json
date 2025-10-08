@@ -1,0 +1,51 @@
+
+{
+  "name": "شريط الإعلانات",
+  "description": "شريط الإعلانات للعروض والهدايا في الهيدر",
+  "settings": {
+    "offer_text": {
+      "type": "string",
+      "label": "نص البانر",
+      "default": "أحصل على توصيل مجاني إذا طلبت بقيمة 600 جنيه"
+    }
+  },
+  "blocks": {
+    "announcementItem": {
+      "name": "إعلان",
+      "settings": {
+        "text": {
+          "type": "string",
+          "label": "نص الإعلان",
+          "default": "عروض مستمرة وهدايا مفاجئة كل يوم"
+        },
+        "link": {
+          "type": "string",
+          "label": "رابط الإعلان",
+          "default": "#"
+        },
+        "alt": {
+          "type": "string",
+          "label": "النص البديل للإعلان",
+          "default": "Offers Announcement"
+        }
+      }
+    }
+  },
+  "presets": [
+    {
+      "category": "الهيدر",
+      "name": "📢 شريط الإعلانات",
+      "blocks": [
+        {
+          "block": "announcementItem",
+          "name": "الإعلان الأول",
+          "settings": {
+            "text": "عروض مستمرة وهدايا مفاجئة كل يوم",
+            "link": "#",
+            "alt": "Offers Announcement"
+          }
+        }
+      ]
+    }
+  ]
+}
